@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Qify — Image Compressor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="label">Client-Side Tool</div>
+    <h1>Qify Squish.</h1>
+    <p>Fast, private image compression. No servers, no tracking.</p>
+</header>
+
+<main>
+    <section class="drop-zone" id="dropZone">
+        <input id="fileInput" type="file" accept="image/*">
+        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        </svg>
+        <h2>Click or drag image here</h2>
+        <span>Supports JPG, PNG, and WEBP</span>
+    </section>
+
+    <div class="controls" id="controls">
+        <div class="file-info" id="fileInfo">
+            <img id="fileThumb" class="file-thumb">
+            <div class="file-details">
+                <div id="fileName" class="file-name"></div>
+                <div id="fileMeta" class="file-meta"></div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <h3>Target Size</h3>
+                <div class="input-group">
+                    <input id="targetSize" type="number" placeholder="100">
+                    <span id="unitLabel">KB</span>
+                </div>
+                <div class="unit-toggle">
+                    <button id="btnKB" class="unit-btn active" onclick="setUnit('KB')">KB</button>
+                    <button id="btnMB" class="unit-btn" onclick="setUnit('MB')">MB</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>Output Format</h3>
+                <div class="format-row">
+                    <button class="fmt-btn active" data-fmt="image/jpeg" onclick="setFormat(this)">JPEG</button>
+                    <button class="fmt-btn" data-fmt="image/webp" onclick="setFormat(this)">WEBP</button>
+                    <button class="fmt-btn" data-fmt="image/png" onclick="setFormat(this)">PNG</button>
+                </div>
+                <div id="pngNote" class="status-box info-box" style="display:none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    PNG is lossless. File size reductions may be minimal.
+                </div>
+            </section>
+        </div>
+
+        <button id="compressBtn" class="compress-btn" onclick="compress()">Compress Image</button>
+
+        <div id="progressWrap" class="progress-wrap card">
+            <div id="progressLabel">Compressing...</div>
+            <div class="progress-bar-bg"><div id="progressBar" class="progress-bar-fill"></div></div>
+        </div>
+
+        <div id="statusBox" class="status-box error-box"></div>
+
+        <section id="resultCard" class="result-card card">
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">Original</span>
+                    <strong id="statBefore">—</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Result</span>
+                    <strong id="statAfter">—</strong>
+                </div>
+                <div class="stat-box success">
+                    <span class="stat-label">Saved</span>
+                    <strong id="statSaved">—</strong>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button class="reset-btn" onclick="resetTool()">Compress Another</button>
+                <a id="downloadBtn" class="download-btn" href="#" download>Download Image</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<canvas id="canvas"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
