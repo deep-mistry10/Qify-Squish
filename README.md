@@ -11,7 +11,7 @@ A fast, private, and strictly client-side image compressor. No servers, no cloud
 
 ##  Live Demo
 
-*()*
+https://qify-squish.vercel.app/
 
 ##  Tech Stack
 
