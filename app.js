@@ -88,7 +88,6 @@ async function compress() {
       finalize(blob, origSize); return;
     }
 
-    // Binary search quality for JPEG / WEBP
     let lo = 0.01, hi = 1.0, bestBlob = null, bestQ = null;
     const ITERS = 18;
     for (let i = 0; i < ITERS; i++) {
@@ -138,12 +137,12 @@ function finalize(blob, origSize) {
     const saved = origSize - blob.size;
     const sv = document.getElementById('statSaved');
     sv.textContent = saved > 0 ? fmt(saved) : '+' + fmt(Math.abs(saved));
-    sv.style.color = saved > 0 ? 'var(--accent)' : 'var(--accent2)';
+    sv.style.color = saved > 0 ? 'var(--success)' : 'var(--danger)';
     const ext = currentFormat === 'image/jpeg' ? 'jpg' : currentFormat === 'image/webp' ? 'webp' : 'png';
     const base = originalFile.name.replace(/\.[^.]+$/, '');
     const url = URL.createObjectURL(blob);
     const dl = document.getElementById('downloadBtn');
-    dl.href = url; dl.download = `${base}_squished.${ext}`;
+    dl.href = url; dl.download = `Qify-Squish_${base}${ext}`;
     document.getElementById('resultCard').classList.add('visible');
   }, 300);
 }
@@ -166,7 +165,13 @@ function fmt(bytes) {
 
 function showStatus(type, msg) {
   const b = document.getElementById('statusBox');
-  b.className = `status-box ${type} visible`; b.textContent = msg;
+
+  let themeClass = 'info-box'; 
+  if (type === 'error' || type === 'warn') themeClass = 'error-box';
+  if (type === 'success') themeClass = 'success-box';
+
+  b.className = `status-box ${themeClass} visible`; 
+  b.textContent = msg;
 }
 function hideStatus() { document.getElementById('statusBox').className = 'status-box'; }
 function showProgress(pct, lbl) {
